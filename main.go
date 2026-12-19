@@ -1,27 +1,32 @@
 package main
 
-import "fmt"
+import (
+	"bufio"
+	"fmt"
+	"os"
+
+	"github.com/erajgjkdhdi8u/assignment1/library"
+)
 
 func main() {
-	var choice string
+	scanner := bufio.NewScanner(os.Stdin)
+	lib := library.NewLibrary()
 
 	for {
-		fmt.Println("=== Assignment 1 ===")
+		fmt.Println("\n=== Assignment 1 ===")
 		fmt.Println("1. Library")
 		fmt.Println("2. Shapes")
 		fmt.Println("3. Company")
 		fmt.Println("4. Bank")
 		fmt.Println("0. Exit")
 		fmt.Print("Enter your choice: ")
-
-		_, err := fmt.Scan(&choice)
-		if err != nil {
+		if !scanner.Scan() {
 			return
 		}
 
-		switch choice {
+		switch scanner.Text() {
 		case "1":
-			fmt.Println("Library")
+			lib.Run(scanner)
 		case "2":
 			fmt.Println("Shapes")
 		case "3":
