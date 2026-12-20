@@ -14,30 +14,30 @@ type BankAccount struct {
 	Transactions  []string
 }
 
-func (b *BankAccount) Deposit(amount float64) error {
+func (account *BankAccount) Deposit(amount float64) error {
 	if amount <= 0 || math.IsNaN(amount) || math.IsInf(amount, 0) {
 		return fmt.Errorf("invalid amount")
 	}
-	if math.IsInf(b.Balance+amount, 0) {
+	if math.IsInf(account.Balance+amount, 0) {
 		return fmt.Errorf("balance too large")
 	}
-	b.Balance += amount
-	b.Transactions = append(b.Transactions, fmt.Sprintf("Deposit: %.2f", amount))
+	account.Balance += amount
+	account.Transactions = append(account.Transactions, fmt.Sprintf("Deposit: %.2f", amount))
 	return nil
 }
-func (b *BankAccount) Withdraw(amount float64) error {
+func (account *BankAccount) Withdraw(amount float64) error {
 	if amount <= 0 || math.IsNaN(amount) || math.IsInf(amount, 0) {
 		return fmt.Errorf("invalid amount")
 	}
-	if amount > b.Balance {
+	if amount > account.Balance {
 		return fmt.Errorf("not enough money")
 	}
-	b.Balance -= amount
-	b.Transactions = append(b.Transactions, fmt.Sprintf("Withdraw: %.2f", amount))
+	account.Balance -= amount
+	account.Transactions = append(account.Transactions, fmt.Sprintf("Withdraw: %.2f", amount))
 	return nil
 }
-func (b BankAccount) GetBalance() float64 { return b.Balance }
-func (b *BankAccount) Run(scanner *bufio.Scanner) {
+func (account BankAccount) GetBalance() float64 { return account.Balance }
+func (account *BankAccount) Run(scanner *bufio.Scanner) {
 	for {
 		fmt.Println("\n=== Bank Account ===\n1. Deposit\n2. Withdraw\n3. Balance\n4. Transaction history\n0. Back")
 		fmt.Print("Enter your choice: ")
@@ -57,9 +57,9 @@ func (b *BankAccount) Run(scanner *bufio.Scanner) {
 				continue
 			}
 			if choice == "1" {
-				err = b.Deposit(amount)
+				err = account.Deposit(amount)
 			} else {
-				err = b.Withdraw(amount)
+				err = account.Withdraw(amount)
 			}
 			if err != nil {
 				fmt.Println("Error:", err)
@@ -67,12 +67,12 @@ func (b *BankAccount) Run(scanner *bufio.Scanner) {
 				fmt.Println("Success.")
 			}
 		case "3":
-			fmt.Printf("Balance: %.2f\n", b.GetBalance())
+			fmt.Printf("Balance: %.2f\n", account.GetBalance())
 		case "4":
-			if len(b.Transactions) == 0 {
+			if len(account.Transactions) == 0 {
 				fmt.Println("No transactions.")
 			}
-			for _, t := range b.Transactions {
+			for _, t := range account.Transactions {
 				fmt.Println(t)
 			}
 		case "0":
