@@ -6,6 +6,7 @@ import (
 	"os"
 
 	"github.com/erajgjkdhdi8u/assignment1/library"
+	"github.com/erajgjkdhdi8u/assignment1/shapes"
 )
 
 func main() {
@@ -28,7 +29,7 @@ func main() {
 		case "1":
 			lib.Run(scanner)
 		case "2":
-			fmt.Println("Shapes")
+			shapes.Run()
 		case "3":
 			fmt.Println("Company")
 		case "4":
