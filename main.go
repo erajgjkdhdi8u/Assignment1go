@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"os"
 
+	"github.com/erajgjkdhdi8u/assignment1/bank"
+	"github.com/erajgjkdhdi8u/assignment1/company"
 	"github.com/erajgjkdhdi8u/assignment1/library"
 	"github.com/erajgjkdhdi8u/assignment1/shapes"
 )
@@ -12,6 +14,7 @@ import (
 func main() {
 	scanner := bufio.NewScanner(os.Stdin)
 	lib := library.NewLibrary()
+	account := bank.BankAccount{AccountNumber: "A1", HolderName: "Student"}
 
 	for {
 		fmt.Println("\n=== Assignment 1 ===")
@@ -31,9 +34,9 @@ func main() {
 		case "2":
 			shapes.Run()
 		case "3":
-			fmt.Println("Company")
+			company.Run()
 		case "4":
-			fmt.Println("Bank")
+			account.Run(scanner)
 		case "0":
 			return
 		default:
